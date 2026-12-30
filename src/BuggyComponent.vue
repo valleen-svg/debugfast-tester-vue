@@ -1,8 +1,9 @@
 <script setup lang="ts">
-// This component throws an error during setup
-throw new Error('This Vue component always crashes!');
+
+// Component setup — error removed; add real logic here
+const message = 'Component loaded successfully.';
 </script>
 
 <template>
-  <div>This will never render</div>
+  <div>{{ message }}</div>
 </template>
