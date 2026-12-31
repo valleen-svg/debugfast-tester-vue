@@ -11,7 +11,11 @@ const { captureError } = useDebugFastErrorHandler();
 
 const triggerGlobalError = () => {
   setTimeout(() => {
-    throw new Error('Global error from setTimeout!');
+    try {
+      throw new Error('Global error from setTimeout!');
+    } catch (err) {
+      captureError(err);
+    }
   }, 0);
 };
 
