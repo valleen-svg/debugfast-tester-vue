@@ -14,7 +14,7 @@ const triggerGlobalError = () => {
     try {
       throw new Error('Global error from setTimeout!');
     } catch (err) {
-      captureError(err);
+      captureError(err instanceof Error ? err : String(err));
     }
   }, 0);
 };
